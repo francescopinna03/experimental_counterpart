@@ -1,0 +1,2 @@
+scenario,design,point_estimate,lr_h1,bootstrap_replications,sd_bootstrap,basic_lower_bound,percentile_lower_bound,seconds
+C,full,0.1725,44.896,1999,0.0258,0.1241,0.1222,515.8

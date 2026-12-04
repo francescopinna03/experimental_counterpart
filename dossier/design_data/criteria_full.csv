@@ -1,0 +1,25 @@
+criterion,value,threshold,direction,passed
+"H1 level at threshold 5.757, scenario A (no neglect)",0.01,0.035,maximum,True
+"comparison between partners, level, scenario A (no neglect)",0.0296,0.035,maximum,True
+"H1 level at threshold 5.757, scenario B (no neglect, pull 0.10)",0.01,0.035,maximum,True
+"comparison between partners, level, scenario B (no neglect, pull 0.10)",0.0296,0.035,maximum,True
+"H1 power at 0.15 at threshold 5.757, scenario C (neglect 0.15)",1.0,0.8,minimum,True
+"H1 power at 0.15 at threshold 5.757, scenario D (neglect 0.15, pull 0.10)",1.0,0.8,minimum,True
+"rule test level at threshold 2.509, scenario D (neglect 0.15, pull 0.10)",0.0617,0.065,maximum,True
+"rule test level at threshold 2.509, scenario E (neglect 0.25, averaging rule)",0.0596,0.065,maximum,True
+"rule test power after H1, scenario F (neglect 0.25, dampening rule)",1.0,0.8,minimum,True
+"H1 level at threshold 5.757, scenario H (zero mean neglect, dampening rule)",0.0318,0.035,maximum,True
+"comparison between partners, level, scenario H (zero mean neglect, dampening rule)",0.0318,0.035,maximum,True
+"H1 power at 0.15 at threshold 5.757, scenario N (neglect 0.15, noise of six points)",0.9659,0.8,minimum,True
+"H2 baseline, N=300: zero 0.995 and one point 0.919",1.2432,1.0,minimum,True
+"H2 baseline, N=360: zero 0.999 and one point 0.952",1.2481,1.0,minimum,True
+"H2 baseline, N=420: zero 0.997 and one point 0.982",1.246,1.0,minimum,True
+"H2 baseline, N=480: zero 1.000 and one point 0.985",1.25,1.0,minimum,True
+"H2 baseline, N=540: zero 1.000 and one point 0.995",1.25,1.0,minimum,True
+"H2 baseline, N=600: zero 1.000 and one point 0.997",1.25,1.0,minimum,True
+"H2 high dispersion, N=300: zero 0.944 and one point 0.809",1.1804,1.0,minimum,True
+"H2 high dispersion, N=360: zero 0.979 and one point 0.867",1.2239,1.0,minimum,True
+"H2 high dispersion, N=420: zero 0.991 and one point 0.921",1.2391,1.0,minimum,True
+"H2 high dispersion, N=480: zero 0.995 and one point 0.942",1.2441,1.0,minimum,True
+"H2 high dispersion, N=540: zero 0.999 and one point 0.974",1.2481,1.0,minimum,True
+"H2 high dispersion, N=600: zero 0.999 and one point 0.974",1.2481,1.0,minimum,True
