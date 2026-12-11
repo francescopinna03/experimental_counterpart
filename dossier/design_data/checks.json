@@ -54,7 +54,7 @@
       "very_strong": 0.6716305758106796
     }
   },
-  "risk_aversion_without_neglect": {
+  "risk_attitudes_without_neglect": {
     "certainty_equivalent_55": {
       "P1": 49.401807084083416,
       "P2": 36.45088217750411,
@@ -70,6 +70,22 @@
       "C_at_belief_read": 34.674692827683536,
       "apparent_degree": 0.012230454156064148,
       "largest_apparent_degree": 0.04115831928797482
+    },
+    "certainty_equivalent_65": {
+      "P1": 59.02280881165187,
+      "P2": 41.49034533989493,
+      "belief_read": 0.48371348019419785,
+      "C_at_belief_read": 41.386586092756566,
+      "apparent_degree": 0.005883303289609541,
+      "largest_apparent_degree": 0.009467324992424196
+    },
+    "certainty_equivalent_70": {
+      "P1": 64.51632645490173,
+      "P2": 45.79376858409324,
+      "belief_read": 0.5752721075816954,
+      "C_at_belief_read": 45.17745765221794,
+      "apparent_degree": 0.03186902699240478,
+      "largest_apparent_degree": 0.0412057059216406
     }
   },
   "incentive_near_optimum": {
