@@ -181,8 +181,8 @@ assert np.isclose(geometric[0]/(geometric[0]+geometric[2]),dampening(p,.25,a,b))
 
 def certainty_equivalent(p,r): return 30-np.log(1-p+p*np.exp(-60*r))/r
 risk={}
-for target in [55.,50.]:
-    r=brentq(lambda x:certainty_equivalent(.5,x)-target,1e-6,1.)
+for target in [55.,50.,65.,70.]:
+    r=brentq(lambda x:certainty_equivalent(.5,x)-target,*((1e-6,1.) if target<60 else (-1.,-1e-6)))
     worst=0.
     for prior,(a,b) in it.product([.4,.6],RULES.values()):
         for stage in ['prior','one','final']:
@@ -292,7 +292,7 @@ checks=dict(nature='design calculations without human data',
     margin_3_over_mean_gap=3/mean_gap_joint_trials,
     outcome_shift_mean_neglect_0_15=.15*mean_gap_joint_trials,
     information_share_by_intensity=information_share,
-    risk_aversion_without_neglect=risk,
+    risk_attitudes_without_neglect=risk,
     incentive_near_optimum=incentive,
     sigma_limit_80pct_equivalence_n100=sigma80,
     sigma_limit_80pct_equivalence_n100_margin_2=sigma80_margin2,

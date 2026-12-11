@@ -62,7 +62,9 @@ SCENARIOS = {'A': dict(label='no neglect', mu_chi=0., pull=0., rule=0., fit_rule
              'J': dict(label='no neglect, heavy-tailed errors', mu_chi=0., pull=0., rule=0., fit_rule=False, departure='heavy tails', tails=4.),
              'K': dict(label='neglect 0.15, heavy-tailed errors', mu_chi=.15, pull=0., rule=0., fit_rule=False, departure='heavy tails', tails=4.),
              'L': dict(label='no neglect, lapses to the center of the list', mu_chi=0., pull=0., rule=0., fit_rule=False, departure='lapses', lapse=.1),
-             'M': dict(label='neglect 0.15, lapses to the center of the list', mu_chi=.15, pull=0., rule=0., fit_rule=False, departure='lapses', lapse=.1)}
+             'M': dict(label='neglect 0.15, lapses to the center of the list', mu_chi=.15, pull=0., rule=0., fit_rule=False, departure='lapses', lapse=.1),
+             'P': dict(label='no neglect, smaller error in the lists with an announced value', mu_chi=0., pull=0., rule=0., fit_rule=False, departure='unequal error scales', announced_noise=2.),
+             'Q': dict(label='neglect 0.15, smaller error in the lists with an announced value', mu_chi=.15, pull=0., rule=0., fit_rule=False, departure='unequal error scales', announced_noise=2.)}
 
 NAMES = ('mu_chi', 'lsd_chi', 'mu_belief', 'lsd_belief', 'acorr', 'w_prior', 'w_evidence', 'attraction', 'attraction_announced', 'lsd_noise', 'anoise', 'mu_shift', 'lsd_shift', 'pull', 'rule')
 START = np.array([.1, np.log(.1), 0., np.log(.3), 0., 1., 1., .05, .05, np.log(4.), logit(.2), 0., np.log(1.), .05, 0.])
@@ -133,7 +135,7 @@ def censor(b, y):
     b['R'] = np.where(y < b['lo'], b['lo'], np.where(y >= b['hi'], np.inf, k+1))
     b['T'] = np.clip(k, b['lo'], b['hi'])
 
-def observe(rng, D, latu, lats, z, zc, sigma, corr, shift, tails=None, lapse=0.):
+def observe(rng, D, latu, lats, z, zc, sigma, corr, shift, tails=None, lapse=0., sigma_announced=None):
     n, J = D['n'], D['J']
     eu = rng.standard_normal(latu.shape); es = rng.standard_normal(lats.shape); ec = rng.standard_normal(D['c']['value'].shape)
     cj = rng.standard_normal((n, J)); ct = rng.standard_normal((n, ec.shape[1]//2))
@@ -147,7 +149,7 @@ def observe(rng, D, latu, lats, z, zc, sigma, corr, shift, tails=None, lapse=0.)
         ec = ec*np.repeat(scale(ct.shape), 2, axis=1)
     yu = (1-z)*latu+z*D['u']['center']+shift+sigma*eu
     ys = (1-z)*lats+z*D['s']['center']+shift+sigma*es
-    yc = (1-zc)*D['c']['value']+zc*D['c']['center']+shift+sigma*ec
+    yc = (1-zc)*D['c']['value']+zc*D['c']['center']+shift+(sigma if sigma_announced is None else sigma_announced)*ec
     if lapse:
         yu = np.where(rng.random(yu.shape) < lapse, D['u']['center'], yu)
         ys = np.where(rng.random(ys.shape) < lapse, D['s']['center'], ys)
@@ -161,7 +163,7 @@ def simulate_sample(rng, n, design, sc, z, sigma_e, sigma_chi, window=True, zc=N
     chi = sc['mu_chi']+sigma_chi*rng.standard_normal((n, 1))
     shift = rng.normal(TRUE_SHIFT[0], TRUE_SHIFT[1], (n, 1))
     latu, lats = latent(D, alpha, chi, 1., 1., sc['pull'], sc['rule'])
-    observe(rng, D, latu, lats, z, z if zc is None else zc, sigma_e, TRUE_NOISE_CORR, shift, sc.get('tails'), sc.get('lapse', 0.))
+    observe(rng, D, latu, lats, z, z if zc is None else zc, sigma_e, TRUE_NOISE_CORR, shift, sc.get('tails'), sc.get('lapse', 0.), sc.get('announced_noise'))
     return D
 
 def hermite(k):
@@ -505,7 +507,7 @@ def summarize_h1(key, design, out, n=100, c_h1=chi2.ppf(1-2*ALPHA, 1), c_rule=ch
         row.update(rule_threshold=round(float(c_rule), 4), rule_rejection=p3, rule_lower=lo3, rule_upper=hi3, rule_rejection_after_h1=pj, rule_after_h1_lower=loj, rule_after_h1_upper=hij,
                    mean_rule=round(float(rule.mean()), 4), sd_rule=round(float(rule.std()), 4), mean_neglect_rule_fit=round(float(column(out, 'mu_chi_rule').mean()), 4),
                    mean_pull_rule_fit=round(float(column(out, 'pull_rule').mean()), 4))
-    if sc.get('departure'): row.update(departure=sc['departure'], tails=sc.get('tails', ''), lapse=sc.get('lapse', ''))
+    if sc.get('departure'): row.update(departure=sc['departure'], tails=sc.get('tails', ''), lapse=sc.get('lapse', ''), announced_noise=sc.get('announced_noise', ''))
     return row
 
 def read_replications(design, key):
