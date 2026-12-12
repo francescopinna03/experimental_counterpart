@@ -96,3 +96,7 @@ The paper and the protocol take into account the evidence on the deliberate vari
 | Buyer drawn to the higher value | Added to the check of Section 9.2 | The apparent degree stays below 0.01 and below 0.05, as for the risk-averse buyer |
 
 The program full_simulation.py gains the two scenarios, with seeds of their own, and reproduces the earlier ones without any change. design_checks.py gains the two values of Section 9.2, and the entry of checks.json that holds them is renamed risk_attitudes_without_neglect. In the paper the final questions gain one for the participants of S and R on the influence of their earlier answers, the related literature gains Agranov, Caplin and Tergiman (2015), and the design document lists the dispersion of the final prices among the secondary analyses.
+
+## Update of December 12, 2026
+
+The reference to Manghi, Di Cagno and Coricelli (2025) is replaced throughout by the manuscript of October 2026 of the same work, Manghi, Coricelli, Di Cagno and Taurino (2026). Its results on dominance and on the conflict between the attributes of a lottery, on which Sections 9.2, 9.3, 10.1 and 15 rest, are unchanged. In the paper the related literature now reports that the distance between the expected utilities of the two lotteries does not account for the variation once dominance is taken into account, and the introduction counts the three departures from the assumptions on the errors and states the argument of Section 9.3.
