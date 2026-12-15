@@ -12,17 +12,21 @@ step() {
   git commit -S -m "$title" -m "$description" >/dev/null
   verify
 }
-base=44a9e11
+base=81dc63b
 [ "$(git rev-parse --short=7 HEAD)" = "$base" ] || { echo "HEAD is not $base, nothing was touched, stopping"; exit 1; }
-for f in documents/Same_Choices_Paper.tex dossier/Protocol_dynamic_identification.md dossier/Analysis_plan.md; do
-  grep -q "Manghi, Coricelli, Di Cagno and Taurino (2026)" "$f" || { echo "$f does not contain the updated reference, nothing was touched, stopping"; exit 1; }
+paper=documents/Same_Choices_Paper.tex
+if grep -q "This appendix" "$paper"; then echo "$paper still contains the earlier appendix openings, nothing was touched, stopping"; exit 1; fi
+for opening in "together with two results, on the incentives of the price list" "Each participant's contribution to the likelihood of Section" "yields the tables that Section" "Every text that a participant receives is reproduced below"; do
+  grep -qF -- "$opening" "$paper" || { echo "$paper does not contain the reworded appendix openings, nothing was touched, stopping"; exit 1; }
 done
-grep -q "^## Update of December 12, 2026" dossier/Revision_log.md || { echo "the revision log does not contain the new entry, nothing was touched, stopping"; exit 1; }
-allowed='^(scripts/commit_series\.sh|documents/Same_Choices_Paper\.(tex|pdf)|dossier/(Protocol_dynamic_identification|Analysis_plan|Revision_log)\.md)$'
+for f in documents/Same_Choices_Paper.tex documents/Same_Choices_Paper.pdf; do
+  if git diff --quiet HEAD -- "$f"; then echo "$f is unchanged, nothing was touched, stopping"; exit 1; fi
+done
+allowed='^(scripts/commit_series\.sh|documents/Same_Choices_Paper\.(tex|pdf))$'
 unexpected=$(git status --porcelain --untracked-files=all | cut -c4- | sed 's/.* -> //' | grep -Ev "$allowed" || true)
 if [ -n "$unexpected" ]; then echo "unexpected changes, nothing was touched, stopping:"; echo "$unexpected"; exit 1; fi
 before=$(git rev-list --count HEAD)
-step "Paper and protocol with the updated reference" "Paper, protocol, analysis plan, revision log and commit helper." documents/Same_Choices_Paper.tex documents/Same_Choices_Paper.pdf dossier/Protocol_dynamic_identification.md dossier/Analysis_plan.md dossier/Revision_log.md scripts/commit_series.sh
+step "Paper with reworded appendix openings" "Paper and commit helper." documents/Same_Choices_Paper.tex documents/Same_Choices_Paper.pdf scripts/commit_series.sh
 after=$(git rev-list --count HEAD)
 git log --show-signature -"$((after-before))" --format='%h %G? %s' 2>/dev/null | cat
 if [ -n "$(git status --porcelain)" ]; then echo "working tree not clean after the series:"; git status --short; exit 1; fi
